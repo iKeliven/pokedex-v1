@@ -14,24 +14,28 @@ function App() {
   }, [busca])
 
   return (
-    <>
-      <input type="text"
-        value={nome}
-        onChange={(e) => setNome(e.target.value)}
-        placeholder="digite um pokemon"
-      />
-      <button onClick={() => setBusca(nome)}>Buscar</button>
-
-      {pokemon && (
-        <div>
-          <h2>{pokemon.name}</h2>
-          <img src={pokemon.sprites.front_default} alt="" />
-          <p>peso: {pokemon.weight} </p>
-          <p>Altura: {pokemon.height}</p>
+    <main>
+      <div className="content">
+        <div className="area-busca">
+          <h1>Busque seu Pokemon!</h1>
+          <input type="text"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="digite um pokemon"
+          />
+          <button onClick={() => setBusca(nome)}>Buscar</button>
         </div>
-      )
-      }
-    </>
+        {pokemon && (
+          <div className="container">
+            <h2>{pokemon.name}</h2>
+            <img src={pokemon.sprites.other["official-artwork"].front_default} />
+            <p>Peso: {pokemon.weight / 10} kg</p>
+            <p>Altura: {pokemon.height * 10} cm</p>
+          </div>
+        )
+        }
+      </div>
+    </main>
   )
 }
 
